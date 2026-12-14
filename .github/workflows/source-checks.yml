@@ -1,0 +1,20 @@
+name: Windows x86 source build and regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile controls and run binding tests
+        shell: cmd
+        run: call Source\build-and-test.cmd
+      - name: Compile archived render source (not a release binary)
+        shell: cmd
+        run: call Source\build-render.cmd
