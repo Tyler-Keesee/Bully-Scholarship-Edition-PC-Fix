@@ -8,11 +8,11 @@ The setup and controls sources correspond to Preview 0.1.1. The original custom 
 
 ## Tools
 
-- Visual Studio 2019 x86 C++ build tools and Windows SDK.
+- Visual Studio C++ build tools with x86 support and Windows SDK.
 - .NET Framework 4 C# compiler.
 - Windows for the installer/self-tests.
 
-The archived command files reference the original Visual Studio 2019 installation path. Adjust the toolchain path for your machine. This project does not claim a fully reproducible release pipeline.
+The command files locate installed Visual Studio C++ tools via vswhere. Run `Source\\build-and-test.cmd` from Windows to compile the controls patch and execute binding tests. CI also compiles the archived render source. This does not reproduce or certify the complete release package.
 
 ## Controls and regression test
 
